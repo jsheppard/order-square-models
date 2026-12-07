@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.sbsolutions.square.models</groupId>
+  <artifactId>order-square-models</artifactId>
+  <packaging>jar</packaging>
+  <version>1.0-SNAPSHOT</version>
+  <name>com.sbsolutions.square.models</name>
+  <url>http://maven.apache.org</url>
+  <dependencies>
+    <dependency>
+      <groupId>com.squareup</groupId>
+      <artifactId>square</artifactId>
+      <version>47.1.0.20260819</version>
+      <scope>compile</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version>
+        <configuration>
+          <source>25</source>
+          <target>25</target>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <id>copy-jar</id>
+            <phase>package</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                  todir="${project.basedir}/../order-data/jars/"
+                  overwrite="true"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                  todir="${project.basedir}/../order-menu/jars/"
+                  overwrite="true"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                  todir="${project.basedir}/../order-rdonuts/jars/"
+                  overwrite="true"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                  todir="${project.basedir}/../order-schedule/jars/"
+                  overwrite="true"/>
+                <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                  todir="${project.basedir}/../order-square/jars/"
+                  overwrite="true"/>
+              </target>
+            </configuration>
+          </execution>
+          <execution>
+            <id>delete-copied-jars</id>
+            <phase>clean</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <delete file="${project.basedir}/../order-data/jars/${project.build.finalName}.jar"
+                  failonerror="false"/>
+                <delete file="${project.basedir}/../order-menu/jars/${project.build.finalName}.jar"
+                  failonerror="false"/>
+                <delete
+                  file="${project.basedir}/../order-rdonuts/jars/${project.build.finalName}.jar"
+                  failonerror="false"/>
+                <delete
+                  file="${project.basedir}/../order-schedule/jars/${project.build.finalName}.jar"
+                  failonerror="false"/>
+                <delete
+                  file="${project.basedir}/../order-square/jars/${project.build.finalName}.jar"
+                  failonerror="false"/>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+    </plugins>
+  </build>
+</project>
