@@ -22,3 +22,9 @@ Thumbs.db
 
 # Build
 *.log
+
+# VS Code local history
+.history/
+
+# Claude Code local settings
+.claude/settings.local.json
